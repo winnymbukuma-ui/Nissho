@@ -15,7 +15,8 @@ Object.assign(CONFIG, {
       detail: 'Référence : Mushi Isipa · Numéro 206', address: 'Avenue Bulungu 206, Lingwala, Kinshasa' }
   ],
 
-  // PHOTOS : mettez vos fichiers dans le dossier « photos » du site et gardez ces noms (ou changez-les ici)
-  HERO_PHOTO: 'photos/fond.jpg',                       // photo en fond de l’accueil (noms + compte à rebours)
-  PHOTOS: ['photos/moment-1.jpeg', 'photos/moment-2.jpeg', 'photos/moment-3.jpeg']   // « Nos moments spéciaux »
+  // PHOTOS : elles sont intégrées dans le fichier images.js (IMAGES.m1, m2, m3).
+  // Pour utiliser une autre photo, remplacez par son lien, ex: 'https://.../photo.jpg'
+  HERO_PHOTO: IMAGES.m3,                                  // photo en fond de l’accueil (noms + compte à rebours)
+  PHOTOS: [IMAGES.m1, IMAGES.m2, IMAGES.m3]               // « Nos moments spéciaux »
 });
