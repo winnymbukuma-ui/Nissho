@@ -13,7 +13,7 @@ const CONFIG = {
 
   // ③ MUSIQUE — collez ici le lien de VOTRE fichier MP3 (hébergé sur votre site ou ailleurs).
   //    Lien par défaut = morceau de démonstration libre de droits.
-  MUSIC_URL: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  MUSIC_URL: 'A-Thousand-Years.mp3',
   MUSIC_TITLE: 'A Thousand Years - Christina Perri (Violin Cover - Joel Grainger)',
 
   // ④ DATE DU MARIAGE (format AAAA-MM-JJTHH:MM:SS) + texte affiché
