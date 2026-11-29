@@ -17,5 +17,5 @@ Object.assign(CONFIG, {
 
   // PHOTOS : mettez vos fichiers dans le dossier « photos » du site et gardez ces noms (ou changez-les ici)
   HERO_PHOTO: 'photos/fond.jpg',                       // photo en fond de l’accueil (noms + compte à rebours)
-  PHOTOS: ['photos/moment-1.jpg', 'photos/moment-2.jpg', 'photos/moment-3.jpg']   // « Nos moments spéciaux »
+  PHOTOS: ['photos/moment-1.jpeg', 'photos/moment-2.jpeg', 'photos/moment-3.jpeg']   // « Nos moments spéciaux »
 });
