@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--cream:#FAF8F5;--gold:#C5A059;--ink:#2C2C2C;--sage:#8FA58F;--line:#E7DFD0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+:root{--cream:#FAF8F5;--bg:#F4F5F9;--gold:#C5A059;--ink:#2C2C2C;--sage:#8FA58F;--line:#E7DFD0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font:300 15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
 h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;line-height:1.15}
 .sec{max-width:720px;margin:0 auto;padding:76px 22px;text-align:center}
@@ -65,7 +65,7 @@ function adminView() {
     ${hasSB ? '' : '<p class="hint">Mode démo : le code est 1234. Les données restent dans ce navigateur.</p>'}</form></section>`;
   $('#lg').onsubmit = async e => {
     e.preventDefault(); PIN = $('#pin').value;
-    try { await loadAdmin(); } catch (x) { $('#lgErr').textContent = 'Code PIN incorrect.'; }
+    try { await loadAdmin(); } catch (x) { const m = String((x && x.message) || x); $('#lgErr').textContent = m.includes('PIN') ? 'Code PIN incorrect.' : 'Erreur de connexion à la base : ' + m + (hasSB ? '' : ' (mode démo)'); }
   };
 }
 async function loadAdmin() {
@@ -101,7 +101,7 @@ async function loadAdmin() {
     const a = e.target.dataset.a; if (!a) return;
     const g = LIST.find(x => x.token === row.dataset.t);
     if (a === 'wa') {
-      const txt = `Bonjour ${g.name},\n\nAvec une immense joie, Nissho & Madame Nissho vous invitent à leur mariage coutumier.\n\nVoici votre invitation personnelle (merci de ne pas la partager) :\n${link(g.token)}\n\nNous comptons sur votre présence.`;
+      const txt = `Bonjour ${g.name},\n\nAvec une immense joie, Nissho & Jenovie vous invitent à leur mariage coutumier.\n\nVoici votre invitation personnelle (merci de ne pas la partager) :\n${link(g.token)}\n\nNous comptons sur votre présence.`;
       window.open(`https://wa.me/${g.phone || ''}?text=${encodeURIComponent(txt)}`, '_blank');
     }
     if (a === 'cp') { await navigator.clipboard.writeText(link(g.token)); e.target.textContent = 'Lien copié ✓'; }
