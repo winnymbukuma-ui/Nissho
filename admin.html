@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 :root{--cream:#FAF8F5;--bg:#F4F5F9;--gold:#C5A059;--ink:#2C2C2C;--sage:#8FA58F;--line:#E7DFD0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
@@ -55,6 +56,37 @@ h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;line-height:1.15}
 <main id="app"></main>
 <script src="config.js"></script>
 <script>
+/* ---------- Export Word (.docx modifiable) ---------- */
+const X = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wP = (t, o = {}) => `<w:p><w:pPr><w:spacing w:before="0" w:after="${o.after || 0}"/>${o.c ? '<w:jc w:val="center"/>' : ''}</w:pPr><w:r><w:rPr>${o.b ? '<w:b/>' : ''}<w:sz w:val="${o.sz || 22}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r></w:p>`;
+function wordXml(list) {
+  const rank = { present: 0, absent: 1, pending: 2 }, L = { present: 'Présent', absent: 'Absent', pending: 'Sans réponse' };
+  const rows = [...list].sort((a, b) => rank[a.status] - rank[b.status] || String(a.name).localeCompare(String(b.name), 'fr'));
+  const sum = st => list.filter(g => g.status === st).reduce((s, g) => s + g.seats, 0);
+  const W = [600, 3000, 900, 1700, 3300];
+  const tr = (cells, head) => `<w:tr>${head ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${cells.map((t, i) => `<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/>${head ? '<w:shd w:val="clear" w:color="auto" w:fill="E8DFC8"/>' : ''}</w:tcPr>${wP(t, { b: head, sz: 21 })}</w:tc>`).join('')}</w:tr>`;
+  const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>`
+    + wP('Liste des invités — Nissho & Jenovie', { b: 1, sz: 36, c: 1, after: 120 })
+    + wP('Mariage coutumier · liste arrêtée le ' + new Date().toLocaleDateString('fr-FR'), { c: 1, after: 240 })
+    + wP(`Présents : ${sum('present')} personne(s)   ·   Absents : ${sum('absent')} personne(s)   ·   Sans réponse : ${sum('pending')} personne(s)`, { b: 1, after: 240 })
+    + `<w:tbl><w:tblPr><w:tblW w:w="9500" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`
+    + tr(['N°', 'Invité / famille', 'Places', 'Réponse', 'Message aux mariés'], true)
+    + rows.map((g, i) => tr([String(i + 1), g.name, String(g.seats), L[g.status] || '', g.message || ''])).join('')
+    + `</w:tbl>` + wP('')
+    + `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1200" w:bottom="1000" w:left="1200" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+}
+async function downloadWord(list) {
+  if (typeof JSZip === 'undefined') { alert('Le module Word n’a pas pu se charger. Vérifiez votre connexion internet puis réessayez.'); return; }
+  const z = new JSZip();
+  z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml', wordXml(list));
+  const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'liste-invites-nissho-jenovie.docx';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
 /* ---------- ESPACE ADMIN (page séparée : admin.html) ---------- */
 let PIN, LIST = [];
 function adminView() {
@@ -77,6 +109,7 @@ async function loadAdmin() {
     <div><b>${LIST.length}</b>invitations</div><div><b>${LIST.filter(g => g.opened_at).length}</b>liens ouverts</div>
     <div><b>${sum(g => g.status === 'present')}</b>personnes présentes</div><div><b>${sum(g => g.status === 'absent')}</b>personnes absentes</div>
     <div><b>${sum(g => g.status === 'pending')}</b>sans réponse</div></div>
+  <p style="margin-bottom:22px"><button class="btn" id="dl" type="button">Télécharger la liste (Word)</button></p>
   <form class="panel" id="add"><div class="frow">
     <label>Invité ou couple<input id="aName" placeholder="Couple Roger" required maxlength="80"></label>
     <label>Places<input id="aSeats" type="number" min="1" max="20" value="1" required></label>
@@ -89,6 +122,7 @@ async function loadAdmin() {
     <div class="acts"><button class="btn sm" data-a="wa">Envoyer sur WhatsApp</button><button class="btn ghost sm" data-a="cp">Copier le lien</button><button class="btn ghost sm" data-a="rm">Supprimer</button></div></li>`).join('')
     || '<p class="hint">Aucun invité pour le moment. Ajoutez le premier ci-dessus.</p>'}</ul></section>`;
 
+  $('#dl').onclick = () => downloadWord(LIST);
   $('#add').onsubmit = async e => {
     e.preventDefault();
     const name = $('#aName').value.trim();
