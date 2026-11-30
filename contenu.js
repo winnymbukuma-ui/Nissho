@@ -4,8 +4,9 @@
    ========================================================================== */
 Object.assign(CONFIG, {
   // DATE : format AAAA-MM-JJTHH:MM:SS (changez l’heure si besoin) + texte sous le compte à rebours
-  WEDDING_DATE: '2026-12-13T10:00:00',
+  WEDDING_DATE: '2026-12-13T20:00:00',
   WEDDING_DATE_LABEL: 'Save the Date : 13 Décembre',
+  START_LABEL: 'Début : 20h00',                // affiché sous le Save the Date
 
   // PROGRAMME : 'time' peut rester vide ('') ou être ex. '10:00'. L’adresse sert au bouton Google Maps.
   EVENTS: [
