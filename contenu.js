@@ -10,8 +10,8 @@ Object.assign(CONFIG, {
   // PROGRAMME : 'time' peut rester vide ('') ou être ex. '10:00'. L’adresse sert au bouton Google Maps.
   EVENTS: [
     { time: '', title: 'Mariage coutumier',
-      place: 'Avenue Bulungu, Commune de Lingwala',
-      detail: 'Référence : Mushi Isipa · Numéro : 206',
+      place: 'Avenue Bulungu, Numéro : 206, Commune de Lingwala',
+      detail: 'Référence : Mushi Isipa',
       address: 'Avenue Bulungu, Lingwala, Kinshasa' }
   ],
 
