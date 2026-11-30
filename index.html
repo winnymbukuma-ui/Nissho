@@ -33,7 +33,7 @@ h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;line-height:1.15}
 .env.gone{opacity:0;visibility:hidden}
 .env .names{font:italic 400 clamp(24px,6.6vw,42px)/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:#262626}
 .env .names .cap{font-size:1.55em;letter-spacing:0}
-.tilt{width:min(86vw,520px);transform:perspective(1300px) rotateX(16deg) rotateY(-14deg) rotateZ(-6deg)}
+.tilt{width:min(92vw,540px)}
 .stage{position:relative;width:100%;aspect-ratio:3/2;perspective:1200px;filter:drop-shadow(0 22px 16px rgba(30,45,85,.42))}
 .stage>*{position:absolute;inset:0}
 .stage svg{width:100%;height:100%;overflow:visible}
@@ -113,6 +113,27 @@ footer{padding:46px 22px 110px;text-align:center;font:italic 400 22px var(--seri
 body,h1,h2,h3,.msg p,.story,.tl h3,.cd b,.cd small,.e-card b,.e-card small,.count p,.btn,.choice,.seats,.tap,.player,textarea,input,footer,.hero .hello,.std,.tl time,.env .names{font-style:italic}
 .moments{position:relative;overflow:hidden;isolation:isolate;color:#fff}
 .moments::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover;filter:blur(12px) brightness(.5);z-index:-1}
+/* --- Enveloppe comme la référence : de face, fond blanc --- */
+.env{background:radial-gradient(ellipse at 85% 6%,rgba(205,210,222,.38),transparent 48%),radial-gradient(ellipse at 6% 94%,rgba(205,210,222,.3),transparent 45%),#fff}
+.stage{aspect-ratio:11/8}
+/* --- Lisibilité : textes plus grands --- */
+body{font-size:18px;font-weight:400}
+.env .names{font-size:clamp(28px,7.6vw,50px)}
+.stage .tap{font-size:clamp(12px,3.4vw,17px)}
+.e-card small{font-size:14px}
+.hero .hello{font-size:clamp(22px,5.6vw,30px)}
+.cd small{font-size:15px}.cd b{font-size:34px}
+.std{font-size:clamp(24px,6vw,32px)}
+.seats{font-size:17px}
+.msg p{font-size:clamp(21px,5vw,25px);line-height:1.65}
+.story{font-size:clamp(20px,4.8vw,24px)}
+.tl time{font-size:17px}.tl h3{font-size:32px}.tl p{font-size:18px}
+.btn{font-size:16px}.btn.sm{font-size:15px}
+.choice{font-size:17px}
+textarea,input{font-size:17px}
+.count p{font-size:clamp(22px,5.4vw,28px)}
+.player{font-size:13px}
+footer{font-size:26px}
 </style>
 </head>
 <body class="lock">
@@ -205,10 +226,11 @@ function renderGuest() {
   </header>
 
   <section class="sec msg reveal">
-    <div class="rule" style="margin-top:0"></div>
-    <p>C’est avec une profonde reconnaissance que Nissho et Jenovie ont l’immense plaisir de vous convier à leur mariage. Ils s’engagent pour une vie à deux sous le regard bienveillant de Dieu.</p>
-    <p>Votre présence illuminera ce jour unique, symbole d’une promesse éternelle et d’un bonheur partagé.</p>
-    <p>Célébrons ensemble l’amour, la grâce et la joie d’un « OUI » pour la vie !</p>
+    <p>C’est avec une immense joie et beaucoup d’émotion que les familles MIBULUMUKINI et MUTOMBO ont le plaisir de vous convier à la célébration de leur mariage coutumier.</p>
+    <p>Ce moment précieux marquera la rencontre de deux familles, réunies par l’amour, le respect et la volonté de bâtir une histoire à deux, sous le regard bienveillant de Dieu.</p>
+    <p>Votre présence à nos côtés rendra cette journée encore plus belle et mémorable.</p>
+    <p>Ensemble, partageons la joie, les rires et les bénédictions qui accompagneront cette heureuse union.</p>
+    <p>Votre venue sera notre plus grande joie !</p>
   </section>
 
   <section class="sec reveal">
