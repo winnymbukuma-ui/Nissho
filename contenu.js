@@ -17,7 +17,7 @@ Object.assign(CONFIG, {
   ],
 
   // PHOTOS (intégrées dans images.js)
-  HERO_PHOTO: IMAGES.m1,                       // fond de l’accueil (nom + compte à rebours)
+  HERO_PHOTO: IMAGES.m3,                       // fond de l’accueil (nom + compte à rebours)
   MOMENTS_BG: IMAGES.m3,                       // fond flouté de « Nos moments spéciaux »
-  PHOTOS: [IMAGES.m1, IMAGES.m2, IMAGES.m3]    // polaroïds de « Nos moments spéciaux »
+  PHOTOS: [IMAGES.m1, IMAGES.m3]    // polaroïds de « Nos moments spéciaux »
 });
