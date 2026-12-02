@@ -111,6 +111,13 @@ footer{padding:46px 22px 110px;text-align:center;font:italic 400 22px var(--seri
 .bars i:nth-child(2){animation-delay:.2s!important}.bars i:nth-child(3){animation-delay:.4s!important}.bars i:nth-child(4){animation-delay:.6s!important}
 @keyframes wave{0%,100%{height:5px}50%{height:18px}}
 
+/* ---------- Flèche « défiler » ---------- */
+.more{position:fixed;right:16px;bottom:26px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(245,238,227,.94);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s}
+.more[hidden]{display:none}
+.more.off{opacity:0}
+.more svg{width:18px;height:18px;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.reveal{opacity:1;transform:none}}/* ---------- Tout en italique ---------- */
 body,h1,h2,h3,.msg p,.story,.tl h3,.cd b,.cd small,.e-card b,.e-card small,.count p,.btn,.choice,.seats,.tap,.player,textarea,input,footer,.hero .hello,.std,.tl time,.env .names{font-style:italic}
 .moments{position:relative;overflow:hidden;isolation:isolate;color:#fff}
@@ -170,6 +177,9 @@ footer{font-size:26px}
   </div></div>
 </div>
 <main id="app"></main>
+<div class="more" id="more" hidden aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#8B1E3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+</div>
 <button class="player" id="player" hidden aria-label="Lire ou mettre en pause la musique">
   <span class="bars"><i></i><i></i><i></i><i></i></span><span id="ptitle"></span>
 </button>
@@ -249,17 +259,25 @@ function renderGuest() {
     <div class="polas">${CONFIG.PHOTOS.map((p, i) => `<figure class="pola" style="--r:${rot[i % rot.length]}"><img src="${esc(p)}" alt="Nissho et Jenovie" loading="lazy"></figure>`).join('')}</div>
   </div></section>
 
-  <section class="count" id="countSec" hidden><div class="sec reveal" style="padding:54px 22px"><p id="countTxt"></p></div></section>
-
   <section class="sec reveal" id="rsvp">
     <h2>Confirmez votre présence</h2><div class="rule"></div>
     <div id="rsvpBox"></div>
   </section>
   <footer>Nissho & Jenovie</footer>`;
-  startCountdown(); renderRsvp(); refreshCount(); setInterval(refreshCount, 30000);
+  startCountdown(); renderRsvp();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  $('#more').hidden = false; updateMore();
 }
+
+/* ---------- Flèche « défiler » : disparaît en bas de page ---------- */
+function updateMore() {
+  const m = $('#more'), de = document.documentElement;
+  const atEnd = window.scrollY + window.innerHeight >= de.scrollHeight - 80;
+  m.classList.toggle('off', atEnd || de.scrollHeight <= window.innerHeight + 10);
+}
+window.addEventListener('scroll', updateMore, { passive: true });
+window.addEventListener('resize', updateMore);
 
 function startCountdown() {
   const box = $('#cd'), target = new Date(CONFIG.WEDDING_DATE).getTime();
@@ -270,14 +288,6 @@ function startCountdown() {
     box.innerHTML = ['jours', 'heures', 'minutes', 'secondes'].map((l, i) => `<div><b>${v[i]}</b><small>${l}</small></div>`).join('');
   };
   tick(); setInterval(tick, 1000);
-}
-
-async function refreshCount() {
-  try {
-    const n = Number(await rpc('confirmed_count')) || 0;
-    $('#countSec').hidden = n < 1;
-    if (n >= 1) $('#countTxt').innerHTML = n === 1 ? 'Déjà <b>1</b> invité a confirmé sa présence à nos côtés.' : `Déjà <b>${n}</b> invités ont confirmé leur présence à nos côtés.`;
-  } catch (e) {}
 }
 
 function renderRsvp(edit) {
@@ -301,7 +311,7 @@ function renderRsvp(edit) {
     try {
       const msg = $('#wish').value.trim();
       await rpc('rsvp', { p_token: TOKEN, p_status: choice, p_message: msg });
-      GUEST.status = choice; GUEST.message = msg; renderRsvp(); refreshCount();
+      GUEST.status = choice; GUEST.message = msg; renderRsvp();
     } catch (e) { $('#rErr').textContent = 'Une erreur est survenue. Veuillez réessayer.'; }
   };
 }
